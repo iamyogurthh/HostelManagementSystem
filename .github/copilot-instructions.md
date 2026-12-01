@@ -13,6 +13,9 @@
 - Student selection must scale efficiently for thousands of students, preferably with searchable/server-filtered selection rather than loading every student into a ComboBox.
 - The manual fee charge form should match the existing application form layout and styling.
 
+## Student Seeding
+- When seeding students, interpret 'leave NRC and certificate blank' as leaving only NRC image fields and the high-school certificate photo blank; the NRC text field should be populated unless otherwise specified.
+
 ## Software Distribution
 - For software distribution, use a public GitHub repository with GitHub Actions, Inno Setup, and GitHub Releases.
 - Implement the release pipeline step by step, starting with automated installer creation.

@@ -534,11 +534,6 @@ namespace HostelManagementSystem.Services
                                 row.RelativeItem().Column(headerCol =>
                                 {
                                     headerCol.Item()
-                                             .Text("သူ့ထက်သာ အဆောင်")
-                                             .FontSize(18)
-                                             .Bold();
-
-                                    headerCol.Item()
                                              .Text("ကျောင်းသား အချက်အလက် ဖြည့်စွက်ရန် ပုံစံ")
                                              .FontSize(13)
                                              .Bold()

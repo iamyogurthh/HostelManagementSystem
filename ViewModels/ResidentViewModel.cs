@@ -212,8 +212,12 @@ namespace HostelManagementSystem.ViewModels
                     await db.Buildings
                         .AsNoTracking()
                         .Where(b => b.IsActive)
-                        .OrderBy(b => b.Name)
                         .ToListAsync();
+
+                buildings = buildings
+                    .OrderBy(b => GetTrailingNumber(b.Name))
+                    .ThenBy(b => b.Name)
+                    .ToList();
 
                 Application.Current
                     .Dispatcher
@@ -255,8 +259,12 @@ namespace HostelManagementSystem.ViewModels
                                 building.Id &&
                             f.IsActive)
                         .AsNoTracking()
-                        .OrderBy(f => f.Name)
                         .ToListAsync();
+
+                floors = floors
+                    .OrderBy(f => GetTrailingNumber(f.Name))
+                    .ThenBy(f => f.Name)
+                    .ToList();
 
                 Application.Current
                     .Dispatcher
@@ -298,8 +306,12 @@ namespace HostelManagementSystem.ViewModels
                                 floor.Id &&
                             r.IsActive)
                         .AsNoTracking()
-                        .OrderBy(r => r.Name)
                         .ToListAsync();
+
+                rooms = rooms
+                    .OrderBy(r => GetTrailingNumber(r.Name))
+                    .ThenBy(r => r.Name)
+                    .ToList();
 
                 Application.Current
                     .Dispatcher
@@ -320,6 +332,15 @@ namespace HostelManagementSystem.ViewModels
                 System.Diagnostics.Debug.WriteLine(
                     $"Failed to load rooms: {ex.Message}");
             }
+        }
+
+        private static int GetTrailingNumber(string name)
+        {
+            var lastSpaceIndex = name.LastIndexOf(' ');
+            return lastSpaceIndex >= 0 &&
+                   int.TryParse(name[(lastSpaceIndex + 1)..], out var number)
+                ? number
+                : int.MaxValue;
         }
 
         // =========================================================

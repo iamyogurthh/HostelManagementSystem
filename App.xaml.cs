@@ -4,6 +4,7 @@ using HostelManagementSystem.Services;
 using HostelManagementSystem.ViewModels;
 using HostelManagementSystem.Views;
 using HostelManagementSystem.Services.Update;
+using HostelManagementSystem.Utilities;
 using QuestPDF.Drawing;
 using QuestPDF.Infrastructure;
 using System;
@@ -95,6 +96,9 @@ namespace HostelManagementSystem
             using (var db = new AppDbContext())
             {
                 db.Database.EnsureCreated();
+                //await StudentSeeder.SeedAsync(
+                //    db,
+                //    @"C:\Users\Asus\Desktop\HMS assest\sampleStudents");
             }
 
 
